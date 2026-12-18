@@ -766,7 +766,8 @@
       gap: 6px;
     }
 
-    .field span {
+    .field span,
+    .field .field-label {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -799,6 +800,56 @@
       outline: none;
       border-color: var(--red-bright);
     }
+
+    .dim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dim-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .dim-row input { flex: 1; min-width: 0; }
+
+    .dim-remove {
+      flex: none;
+      width: 44px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--white);
+      font: inherit;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .dim-remove:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--white); }
+
+    .dim-add {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 8px 14px;
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--white);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .dim-add:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--white); }
+
+    .dim-remove:focus-visible,
+    .dim-add:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 2px; }
 
     .quote-actions {
       display: flex;
@@ -1279,10 +1330,15 @@
                 <option value="Transporte terrestre" selected>Transporte terrestre</option>
               </select>
             </label>
-            <label class="field f-dimensoes">
-              <span>Dimensões (C×L×A) (cm)</span>
-              <input type="text" name="dimensoes" placeholder="Ex.: 120 × 80 × 100" />
-            </label>
+            <div class="field f-dimensoes">
+              <label class="field-label" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
+              <div class="dim-list" id="dim-list">
+                <div class="dim-row">
+                  <input type="text" id="dimensao-1" name="dimensoes" placeholder="Ex.: 120 × 80 × 100" />
+                </div>
+              </div>
+              <button class="dim-add" type="button" id="dim-add">+ Adicionar outra dimensão</button>
+            </div>
             <label class="field f-nome">
               <span>Nome</span>
               <input type="text" name="nome" autocomplete="name" placeholder="O seu nome" required />
@@ -1296,7 +1352,7 @@
               <textarea name="mensagem" rows="4" placeholder="Ex.: transportar um carro de Fafe para Paris"></textarea>
             </label>
             <label class="field f-peso">
-              <span>Peso total (kg)</span>
+              <span>Peso bruto (kg)</span>
               <input type="text" name="peso" inputmode="decimal" placeholder="Ex.: 1200" />
             </label>
           </div>
@@ -1601,6 +1657,30 @@
       const WHATSAPP = '351931166548';
       let clickedButton = 'email';
 
+      // Dimensões: permite acrescentar várias (ex.: várias paletes).
+      const dimList = document.getElementById('dim-list');
+      const dimAdd = document.getElementById('dim-add');
+      if (dimList && dimAdd) {
+        dimAdd.addEventListener('click', () => {
+          const row = document.createElement('div');
+          row.className = 'dim-row';
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.name = 'dimensoes';
+          input.placeholder = 'Ex.: 120 × 80 × 100';
+          input.setAttribute('aria-label', 'Outra dimensão (C×L×A) (cm)');
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'dim-remove';
+          remove.setAttribute('aria-label', 'Remover esta dimensão');
+          remove.textContent = '×';
+          remove.addEventListener('click', () => row.remove());
+          row.append(input, remove);
+          dimList.append(row);
+          input.focus();
+        });
+      }
+
       // Fallback para navegadores antigos que não preenchem event.submitter.
       form.addEventListener('click', (event) => {
         const button = event.target.closest('button[name="canal"]');
@@ -1610,10 +1690,14 @@
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const data = new FormData(form);
+        const dimensoes = data.getAll('dimensoes').map((value) => String(value || '').trim()).filter(Boolean);
         const lines = [
           ['Tipologia', data.get('tipologia')],
-          ['Dimensões (C×L×A, cm)', data.get('dimensoes')],
-          ['Peso total (kg)', data.get('peso')],
+          ...dimensoes.map((value, i) => [
+            dimensoes.length > 1 ? 'Dimensões ' + (i + 1) + ' (C×L×A, cm)' : 'Dimensões (C×L×A, cm)',
+            value,
+          ]),
+          ['Peso bruto (kg)', data.get('peso')],
           ['Nome', data.get('nome')],
           ['Email', data.get('email')],
           ['Mensagem', data.get('mensagem')],
