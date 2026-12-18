@@ -909,6 +909,19 @@
 
     .dim-hint.aviso { color: #ffd28a; }
 
+    .veic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .veic-row + .veic-row {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .veic-add { margin-top: 14px; }
+
     .quote-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1410,23 +1423,28 @@
 
           <div class="quote-panel" id="painel-veiculos" role="tabpanel" aria-labelledby="tab-veiculos" hidden>
             <input type="hidden" name="tipo" value="Veículo" disabled />
-            <div class="quote-grid quote-grid-veic">
-              <div class="field f-veiculo">
-                <label class="field-label" for="veiculo">Veículo (carro ou carrinha)</label>
-                <input type="text" id="veiculo" name="veiculo" list="veiculos" autocomplete="off" placeholder="Ex.: Renault Clio ou Citroën Berlingo" disabled />
-                <p class="dim-hint" id="dim-hint" aria-live="polite">Escolha um modelo da lista e as dimensões são preenchidas automaticamente.</p>
-              </div>
-              <div class="field f-dimensoes">
-                <label class="field-label" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
-                <div class="dim-list" id="dim-list">
-                  <div class="dim-row">
-                    <input type="text" id="dimensao-1" name="dimensoes" placeholder="Ex.: 405 × 180 × 144" disabled />
+            <div class="veic-list" id="veic-list">
+              <div class="veic-row">
+                <div class="quote-grid quote-grid-veic">
+                  <div class="field f-veiculo">
+                    <label class="field-label" for="veiculo-1">Veículo (carro ou carrinha)</label>
+                    <input type="text" id="veiculo-1" name="veiculo" list="veiculos" autocomplete="off" placeholder="Ex.: Renault Clio ou Citroën Berlingo" disabled />
+                    <p class="dim-hint" aria-live="polite">Escolha um modelo da lista e as dimensões são preenchidas automaticamente.</p>
+                  </div>
+                  <div class="field f-dimensoes">
+                    <label class="field-label" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
+                    <div class="dim-list">
+                      <div class="dim-row">
+                        <input type="text" id="dimensao-1" name="dimensoes" placeholder="Ex.: 405 × 180 × 144" disabled />
+                      </div>
+                    </div>
+                    <button class="dim-add" type="button" disabled>+ Adicionar outra dimensão</button>
                   </div>
                 </div>
-                <button class="dim-add" type="button" id="dim-add" disabled>+ Adicionar outra dimensão</button>
-                <datalist id="veiculos"></datalist>
               </div>
             </div>
+            <button class="dim-add veic-add" type="button" id="veic-add" disabled>+ Adicionar outro veículo</button>
+            <datalist id="veiculos"></datalist>
           </div>
 
           <div class="quote-grid quote-grid-comum">
@@ -1456,6 +1474,30 @@
           </div>
           <p class="quote-note">Ao enviar, o pedido abre no seu programa de email ou no WhatsApp, já preenchido. Os dados não ficam guardados neste site.</p>
         </form>
+
+        <template id="veic-modelo">
+          <div class="veic-row">
+            <div class="quote-grid quote-grid-veic">
+              <div class="field f-veiculo">
+                <label class="field-label">Veículo (carro ou carrinha)</label>
+                <div class="dim-row">
+                  <input type="text" name="veiculo" list="veiculos" autocomplete="off" placeholder="Ex.: Renault Clio ou Citroën Berlingo" />
+                  <button class="dim-remove veic-remove" type="button" aria-label="Remover este veículo">×</button>
+                </div>
+                <p class="dim-hint" aria-live="polite">Escolha um modelo da lista e as dimensões são preenchidas automaticamente.</p>
+              </div>
+              <div class="field f-dimensoes">
+                <label class="field-label">Dimensões (C×L×A) (cm)</label>
+                <div class="dim-list">
+                  <div class="dim-row">
+                    <input type="text" name="dimensoes" placeholder="Ex.: 405 × 180 × 144" />
+                  </div>
+                </div>
+                <button class="dim-add" type="button">+ Adicionar outra dimensão</button>
+              </div>
+            </div>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -1745,7 +1787,6 @@
       let clickedButton = 'email';
 
       // Dimensões: permite acrescentar várias linhas (paletes ou veículos).
-      const dimList = document.getElementById('dim-list');
       const ligarDimensoes = (lista, botao, exemplo, rotulo) => {
         if (!lista || !botao) return;
         botao.addEventListener('click', () => {
@@ -1768,7 +1809,6 @@
         });
       };
       ligarDimensoes(document.getElementById('dim-list-merc'), document.getElementById('dim-add-merc'), 'Ex.: 120 × 80 × 100', 'Outra dimensão (C×L×A) (cm)');
-      ligarDimensoes(dimList, document.getElementById('dim-add'), 'Ex.: 405 × 180 × 144', 'Outra dimensão do veículo (C×L×A) (cm)');
 
       // Base de veículos: dimensões aproximadas C × L × A (cm).
       const VEICULOS = {
@@ -1974,39 +2014,93 @@
         }
         return null;
       };
-      const veiculo = document.getElementById('veiculo');
-      const dimHint = document.getElementById('dim-hint');
-      const HINT_VAZIO = dimHint ? dimHint.textContent : '';
+      // Veículos: permite pedir vários carros, cada um com as suas dimensões.
+      const veicList = document.getElementById('veic-list');
+      const veicAdd = document.getElementById('veic-add');
+      const veicModelo = document.getElementById('veic-modelo');
+      const HINT_VAZIO = 'Escolha um modelo da lista e as dimensões são preenchidas automaticamente.';
       const HINT_OK = 'Dimensões aproximadas preenchidas a partir do veículo. Pode corrigi-las.';
       const HINT_NAO = 'Modelo ainda não reconhecido. Escolha uma opção da lista ou escreva as dimensões à mão.';
-      let autoDim = '';
-      if (veiculo && dimList) {
+
+      const renumerar = () => {
+        if (!veicList) return;
+        veicList.querySelectorAll('.veic-row').forEach((row, i) => {
+          const n = i + 1;
+          const campo = row.querySelector('input[name="veiculo"]');
+          const rotulo = row.querySelector('.f-veiculo .field-label');
+          if (campo && rotulo) {
+            campo.id = 'veiculo-' + n;
+            rotulo.htmlFor = campo.id;
+            rotulo.textContent = n === 1 ? 'Veículo (carro ou carrinha)' : 'Veículo ' + n + ' (carro ou carrinha)';
+          }
+          const primeiro = row.querySelector('.f-dimensoes .dim-list input[name="dimensoes"]');
+          const rotuloDim = row.querySelector('.f-dimensoes .field-label');
+          if (primeiro && rotuloDim) {
+            primeiro.id = 'dimensao-' + n;
+            rotuloDim.htmlFor = primeiro.id;
+          }
+          const remover = row.querySelector('.veic-remove');
+          if (remover) remover.setAttribute('aria-label', 'Remover o veículo ' + n);
+        });
+      };
+
+      const ligarVeiculo = (row) => {
+        const campo = row.querySelector('input[name="veiculo"]');
+        const listaDims = row.querySelector('.dim-list');
+        const botaoDim = row.querySelector('.dim-add');
+        const hint = row.querySelector('.dim-hint');
+        if (!campo || !listaDims) return;
+        ligarDimensoes(listaDims, botaoDim, 'Ex.: 405 × 180 × 144', 'Outra dimensão do veículo (C×L×A) (cm)');
+        let autoDim = '';
         const aplicar = () => {
-          const texto = veiculo.value.trim();
+          const texto = campo.value.trim();
           const v = acharVeiculo(texto);
-          const primeiro = dimList.querySelector('input[name="dimensoes"]');
+          const primeiro = listaDims.querySelector('input[name="dimensoes"]');
           if (v) {
             if (primeiro && (!primeiro.value.trim() || primeiro.value.trim() === autoDim)) {
               primeiro.value = v.dims;
               autoDim = v.dims;
             }
-            if (dimHint) {
-              dimHint.textContent = HINT_OK;
-              dimHint.classList.add('ok');
-              dimHint.classList.remove('aviso');
+            if (hint) {
+              hint.textContent = HINT_OK;
+              hint.classList.add('ok');
+              hint.classList.remove('aviso');
             }
           } else {
             if (primeiro && autoDim && primeiro.value.trim() === autoDim) primeiro.value = '';
             autoDim = '';
-            if (dimHint) {
-              dimHint.textContent = texto ? HINT_NAO : HINT_VAZIO;
-              dimHint.classList.remove('ok');
-              dimHint.classList.toggle('aviso', Boolean(texto));
+            if (hint) {
+              hint.textContent = texto ? HINT_NAO : HINT_VAZIO;
+              hint.classList.remove('ok');
+              hint.classList.toggle('aviso', Boolean(texto));
             }
           }
         };
-        veiculo.addEventListener('input', aplicar);
-        veiculo.addEventListener('change', aplicar);
+        campo.addEventListener('input', aplicar);
+        campo.addEventListener('change', aplicar);
+        const remover = row.querySelector('.veic-remove');
+        if (remover) {
+          remover.addEventListener('click', () => {
+            row.remove();
+            renumerar();
+            if (veicAdd) veicAdd.focus();
+          });
+        }
+      };
+
+      if (veicList) {
+        veicList.querySelectorAll('.veic-row').forEach(ligarVeiculo);
+        if (veicAdd && veicModelo) {
+          veicAdd.addEventListener('click', () => {
+            const row = veicModelo.content.cloneNode(true).querySelector('.veic-row');
+            if (!row) return;
+            veicList.append(row);
+            ligarVeiculo(row);
+            renumerar();
+            const campo = row.querySelector('input[name="veiculo"]');
+            if (campo) campo.focus();
+          });
+        }
       }
 
       // Abas: Mercadoria / Veículos.
@@ -2043,20 +2137,39 @@
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const data = new FormData(form);
-        const dimensoes = data.getAll('dimensoes').map((value) => String(value || '').trim()).filter(Boolean);
-        const lines = [
+        const painelVeiculos = document.getElementById('painel-veiculos');
+        const emVeiculos = Boolean(painelVeiculos && !painelVeiculos.hidden);
+        const pairs = [
           ['Tipologia', data.get('tipologia')],
           ['Tipo', data.get('tipo')],
-          ['Veículo', data.get('veiculo')],
-          ...dimensoes.map((value, i) => [
-            dimensoes.length > 1 ? 'Dimensões ' + (i + 1) + ' (C×L×A, cm)' : 'Dimensões (C×L×A, cm)',
-            value,
-          ]),
+        ];
+        if (emVeiculos) {
+          const veiculos = Array.from(form.querySelectorAll('#veic-list .veic-row'))
+            .map((row) => ({
+              nome: ((row.querySelector('input[name="veiculo"]') || {}).value || '').trim(),
+              dims: Array.from(row.querySelectorAll('input[name="dimensoes"]')).map((input) => input.value.trim()).filter(Boolean),
+            }))
+            .filter((v) => v.nome || v.dims.length);
+          veiculos.forEach((v, i) => {
+            const n = i + 1;
+            if (v.nome) pairs.push([veiculos.length > 1 ? 'Veículo ' + n : 'Veículo', v.nome]);
+            v.dims.forEach((dim, j) => {
+              pairs.push([(v.dims.length > 1 ? 'Dimensões ' + (j + 1) : 'Dimensões') + ' (C×L×A, cm)', dim]);
+            });
+          });
+        } else {
+          const dimensoes = data.getAll('dimensoes').map((value) => String(value || '').trim()).filter(Boolean);
+          dimensoes.forEach((value, i) => {
+            pairs.push([dimensoes.length > 1 ? 'Dimensões ' + (i + 1) + ' (C×L×A, cm)' : 'Dimensões (C×L×A, cm)', value]);
+          });
+        }
+        pairs.push(
           ['Peso bruto (kg)', data.get('peso')],
           ['Nome', data.get('nome')],
           ['Email', data.get('email')],
-          ['Mensagem', data.get('mensagem')],
-        ]
+          ['Mensagem', data.get('mensagem')]
+        );
+        const lines = pairs
           .map(([label, value]) => [label, String(value || '').trim()])
           .filter(([, value]) => value)
           .map(([label, value]) => label + ': ' + value);
