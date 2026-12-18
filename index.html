@@ -464,7 +464,11 @@
     }
 
     /* ---------- Gallery ---------- */
-    .gallery-wrap { position: relative; }
+    .gallery-wrap {
+      position: relative;
+      max-width: min(720px, 88vh);
+      margin: 0 auto;
+    }
 
     .gallery {
       display: flex;
