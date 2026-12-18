@@ -747,13 +747,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-areas:
-        "tipo dimensoes"
+        "tipo veiculo"
+        "dimensoes dimensoes"
         "nome email"
         "peso mensagem";
       gap: 16px 20px;
     }
 
     .f-tipo { grid-area: tipo; }
+    .f-veiculo { grid-area: veiculo; }
     .f-dimensoes { grid-area: dimensoes; }
     .f-nome { grid-area: nome; }
     .f-email { grid-area: email; }
@@ -850,6 +852,17 @@
 
     .dim-remove:focus-visible,
     .dim-add:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 2px; }
+
+    .dim-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .dim-hint.ok { color: #a8e6bf; }
+
+    .dim-sub { margin-top: 8px; }
 
     .quote-actions {
       display: flex;
@@ -1109,7 +1122,7 @@
       .quote { padding: 24px 18px; border-radius: 16px; }
       .quote-grid {
         grid-template-columns: 1fr;
-        grid-template-areas: "tipo" "dimensoes" "nome" "email" "mensagem" "peso";
+        grid-template-areas: "tipo" "veiculo" "dimensoes" "nome" "email" "mensagem" "peso";
       }
       .field textarea { min-height: 110px; }
       .hero-photo { justify-self: center; }
@@ -1331,13 +1344,17 @@
               </select>
             </label>
             <div class="field f-dimensoes">
-              <label class="field-label" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
+              <label class="field-label" for="veiculo">Veículo (carro ou carrinha)</label>
+              <input type="text" id="veiculo" name="veiculo" list="veiculos" autocomplete="off" placeholder="Ex.: Renault Clio ou Citroën Berlingo" />
+              <p class="dim-hint" id="dim-hint" aria-live="polite">Escolha um modelo da lista e as dimensões são preenchidas automaticamente.</p>
+              <label class="field-label dim-sub" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
               <div class="dim-list" id="dim-list">
                 <div class="dim-row">
                   <input type="text" id="dimensao-1" name="dimensoes" placeholder="Ex.: 120 × 80 × 100" />
                 </div>
               </div>
               <button class="dim-add" type="button" id="dim-add">+ Adicionar outra dimensão</button>
+              <datalist id="veiculos"></datalist>
             </div>
             <label class="field f-nome">
               <span>Nome</span>
@@ -1681,6 +1698,187 @@
         });
       }
 
+      // Base de veículos: dimensões aproximadas C × L × A (cm).
+      const VEICULOS = {
+        // Ligeiros
+        'Citroën C1': '347 × 162 × 146',
+        'Citroën C3': '400 × 175 × 147',
+        'Citroën C3 Aircross': '415 × 176 × 164',
+        'Citroën C4': '436 × 180 × 153',
+        'Citroën C5 Aircross': '450 × 184 × 169',
+        'Peugeot 107': '343 × 163 × 147',
+        'Peugeot 208': '406 × 175 × 143',
+        'Peugeot 2008': '430 × 177 × 153',
+        'Peugeot 308': '437 × 185 × 144',
+        'Peugeot 3008': '445 × 184 × 162',
+        'Peugeot 5008': '464 × 184 × 164',
+        'Peugeot 508': '475 × 186 × 140',
+        'Renault Twingo': '360 × 165 × 155',
+        'Renault Clio': '405 × 180 × 144',
+        'Renault Captur': '413 × 180 × 158',
+        'Renault Megane': '436 × 181 × 145',
+        'Renault Scenic': '441 × 187 × 165',
+        'Renault Kadjar': '445 × 184 × 161',
+        'Renault Zoe': '408 × 179 × 156',
+        'Volkswagen Polo': '405 × 175 × 145',
+        'Volkswagen Golf': '428 × 179 × 146',
+        'Volkswagen T-Cross': '411 × 176 × 158',
+        'Volkswagen T-Roc': '423 × 182 × 157',
+        'Volkswagen Tiguan': '451 × 184 × 165',
+        'Volkswagen Passat': '477 × 183 × 148',
+        'Volkswagen ID.3': '426 × 181 × 155',
+        'Opel Corsa': '406 × 177 × 143',
+        'Opel Astra': '437 × 186 × 144',
+        'Opel Mokka': '415 × 179 × 153',
+        'Opel Crossland': '422 × 177 × 160',
+        'Opel Grandland': '448 × 184 × 161',
+        'Toyota Aygo X': '370 × 174 × 151',
+        'Toyota Yaris': '394 × 174 × 150',
+        'Toyota Yaris Cross': '418 × 177 × 159',
+        'Toyota Corolla': '437 × 179 × 146',
+        'Toyota C-HR': '436 × 183 × 156',
+        'Toyota RAV4': '460 × 186 × 169',
+        'Toyota Hilux (pickup)': '533 × 186 × 182',
+        'Ford Fiesta': '404 × 174 × 148',
+        'Ford Focus': '438 × 183 × 145',
+        'Ford Puma': '419 × 181 × 154',
+        'Ford Kuga': '461 × 188 × 168',
+        'Ford Ranger (pickup)': '536 × 186 × 185',
+        'Dacia Sandero': '409 × 185 × 150',
+        'Dacia Duster': '434 × 180 × 169',
+        'Dacia Jogger': '455 × 178 × 163',
+        'Dacia Spring': '373 × 158 × 152',
+        'Fiat 500': '363 × 168 × 153',
+        'Fiat Panda': '365 × 164 × 155',
+        'Fiat Tipo': '453 × 179 × 150',
+        'Seat Ibiza': '406 × 178 × 144',
+        'Seat Leon': '437 × 180 × 146',
+        'Seat Arona': '414 × 178 × 156',
+        'Seat Ateca': '438 × 184 × 160',
+        'Cupra Formentor': '445 × 184 × 151',
+        'Škoda Fabia': '400 × 178 × 147',
+        'Škoda Octavia': '469 × 183 × 147',
+        'Škoda Kamiq': '424 × 179 × 153',
+        'Škoda Karoq': '438 × 184 × 161',
+        'Škoda Kodiaq': '470 × 188 × 167',
+        'Mercedes Classe A': '442 × 180 × 144',
+        'Mercedes Classe B': '442 × 180 × 156',
+        'Mercedes Classe C': '475 × 182 × 144',
+        'Mercedes Classe E': '492 × 185 × 146',
+        'Mercedes GLA': '441 × 183 × 161',
+        'Mercedes GLB': '463 × 183 × 166',
+        'Mercedes GLC': '472 × 189 × 164',
+        'BMW Série 1': '432 × 180 × 143',
+        'BMW Série 3': '471 × 183 × 144',
+        'BMW Série 5': '494 × 187 × 148',
+        'BMW X1': '450 × 185 × 164',
+        'BMW X3': '471 × 189 × 168',
+        'Audi A3': '434 × 182 × 143',
+        'Audi A4': '476 × 185 × 143',
+        'Audi Q3': '448 × 185 × 159',
+        'Audi Q4 e-tron': '459 × 187 × 163',
+        'Nissan Micra': '400 × 174 × 146',
+        'Nissan Juke': '421 × 180 × 160',
+        'Nissan Qashqai': '443 × 184 × 164',
+        'Nissan X-Trail': '468 × 184 × 172',
+        'Nissan Leaf': '449 × 179 × 154',
+        'Hyundai i10': '367 × 168 × 148',
+        'Hyundai i20': '404 × 178 × 145',
+        'Hyundai i30': '434 × 180 × 146',
+        'Hyundai Kona': '420 × 180 × 157',
+        'Hyundai Tucson': '450 × 186 × 165',
+        'Kia Picanto': '360 × 160 × 149',
+        'Kia Rio': '407 × 173 × 145',
+        'Kia Ceed': '431 × 180 × 145',
+        'Kia Stonic': '414 × 176 × 152',
+        'Kia Sportage': '452 × 187 × 165',
+        'Volvo XC40': '443 × 186 × 165',
+        'Volvo XC60': '469 × 190 × 166',
+        'Volvo V60': '476 × 185 × 144',
+        'Tesla Model 3': '472 × 185 × 144',
+        'Tesla Model Y': '475 × 192 × 162',
+        'Smart ForTwo': '270 × 166 × 156',
+        'Honda Civic': '455 × 180 × 142',
+        'Mazda 3': '446 × 180 × 144',
+        'Mazda CX-5': '455 × 184 × 168',
+        'Mitsubishi Space Star': '380 × 167 × 151',
+        'Suzuki Swift': '386 × 174 × 150',
+        'Suzuki Vitara': '417 × 178 × 161',
+        'MG ZS': '432 × 181 × 162',
+        // Carrinhas
+        'Renault Kangoo (carrinha)': '450 × 186 × 184',
+        'Renault Trafic (carrinha)': '508 × 196 × 197',
+        'Renault Master (carrinha)': '555 × 207 × 252',
+        'Peugeot Partner (carrinha)': '440 × 185 × 180',
+        'Peugeot Expert (carrinha)': '496 × 192 × 190',
+        'Peugeot Boxer (carrinha)': '541 × 205 × 252',
+        'Citroën Berlingo (carrinha)': '440 × 185 × 180',
+        'Citroën Jumpy (carrinha)': '496 × 192 × 190',
+        'Citroën Jumper (carrinha)': '541 × 205 × 252',
+        'Volkswagen Caddy (carrinha)': '450 × 186 × 180',
+        'Volkswagen Transporter (carrinha)': '490 × 190 × 197',
+        'Volkswagen Crafter (carrinha)': '599 × 204 × 236',
+        'Ford Transit Custom (carrinha)': '497 × 199 × 197',
+        'Ford Transit (carrinha)': '553 × 206 × 254',
+        'Opel Combo (carrinha)': '440 × 185 × 180',
+        'Opel Vivaro (carrinha)': '496 × 192 × 190',
+        'Fiat Doblò (carrinha)': '440 × 185 × 180',
+        'Fiat Ducato (carrinha)': '541 × 205 × 252',
+        'Toyota Proace (carrinha)': '496 × 192 × 190',
+        'Mercedes Citan (carrinha)': '450 × 186 × 183',
+        'Mercedes Vito (carrinha)': '514 × 193 × 191',
+        'Mercedes Sprinter (carrinha)': '593 × 202 × 243',
+        'Iveco Daily (carrinha)': '600 × 201 × 252',
+      };
+      const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+      const base = Object.keys(VEICULOS).map((nome) => ({ nome, chave: norm(nome), dims: VEICULOS[nome] }));
+      const datalist = document.getElementById('veiculos');
+      if (datalist) {
+        base.forEach((v) => {
+          const option = document.createElement('option');
+          option.value = v.nome;
+          datalist.append(option);
+        });
+      }
+      const acharVeiculo = (texto) => {
+        const t = norm(texto);
+        if (!t) return null;
+        const exato = base.find((v) => v.chave === t);
+        if (exato) return exato;
+        if (t.length < 3) return null;
+        const achados = base.filter((v) => v.chave.includes(t) || (t.length >= 5 && t.includes(v.chave)));
+        return achados.length === 1 ? achados[0] : null;
+      };
+      const veiculo = document.getElementById('veiculo');
+      const dimHint = document.getElementById('dim-hint');
+      const hintVazio = dimHint ? dimHint.textContent : '';
+      let autoDim = '';
+      if (veiculo && dimList) {
+        const aplicar = () => {
+          const v = acharVeiculo(veiculo.value);
+          const primeiro = dimList.querySelector('input[name="dimensoes"]');
+          if (v) {
+            if (primeiro && (!primeiro.value.trim() || primeiro.value.trim() === autoDim)) {
+              primeiro.value = v.dims;
+              autoDim = v.dims;
+            }
+            if (dimHint) {
+              dimHint.textContent = 'Dimensões aproximadas preenchidas a partir do veículo. Pode corrigi-las.';
+              dimHint.classList.add('ok');
+            }
+          } else {
+            if (primeiro && autoDim && primeiro.value.trim() === autoDim) primeiro.value = '';
+            autoDim = '';
+            if (dimHint) {
+              dimHint.textContent = hintVazio;
+              dimHint.classList.remove('ok');
+            }
+          }
+        };
+        veiculo.addEventListener('input', aplicar);
+        veiculo.addEventListener('change', aplicar);
+      }
+
       // Fallback para navegadores antigos que não preenchem event.submitter.
       form.addEventListener('click', (event) => {
         const button = event.target.closest('button[name="canal"]');
@@ -1693,6 +1891,7 @@
         const dimensoes = data.getAll('dimensoes').map((value) => String(value || '').trim()).filter(Boolean);
         const lines = [
           ['Tipologia', data.get('tipologia')],
+          ['Veículo', data.get('veiculo')],
           ...dimensoes.map((value, i) => [
             dimensoes.length > 1 ? 'Dimensões ' + (i + 1) + ' (C×L×A, cm)' : 'Dimensões (C×L×A, cm)',
             value,
