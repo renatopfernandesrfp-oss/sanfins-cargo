@@ -1523,7 +1523,6 @@
         }
 
         function start() {
-          if (reduce.matches) return;
           stop();
           timer = setInterval(() => { if (!videoPlaying()) go(index + 1); }, delay);
         }
@@ -1540,10 +1539,7 @@
         }, { passive: true });
         track.addEventListener('pointerdown', stop);
         track.addEventListener('pointerup', start);
-        track.addEventListener('mouseenter', stop);
-        track.addEventListener('mouseleave', start);
-        track.addEventListener('focusin', stop);
-        track.addEventListener('focusout', start);
+        track.addEventListener('pointercancel', start);
         document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
         window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' }));
 
