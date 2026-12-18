@@ -743,18 +743,63 @@
       box-shadow: 0 22px 50px rgba(6, 28, 86, 0.18);
     }
 
+    .quote-tabs {
+      display: flex;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 5px;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+    }
+
+    .quote-tab {
+      padding: 10px 24px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .quote-tab:hover { color: var(--white); }
+
+    .quote-tab[aria-selected="true"] { background: var(--white); color: var(--blue-deep); }
+
+    .quote-tab:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 2px; }
+
+    .quote-panel[hidden] { display: none; }
+
     .quote-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "tipo veiculo"
-        "dimensoes dimensoes"
-        "nome email"
-        "peso mensagem";
       gap: 16px 20px;
     }
 
-    .f-tipo { grid-area: tipo; }
+    .quote-grid-merc {
+      grid-template-areas: "dimensoes peso";
+      align-items: start;
+    }
+
+    .quote-grid-veic {
+      grid-template-areas: "veiculo dimensoes";
+      align-items: start;
+    }
+
+    .quote-grid-comum {
+      grid-template-areas:
+        "nome email"
+        "mensagem mensagem";
+      margin-top: 16px;
+    }
+
     .f-veiculo { grid-area: veiculo; }
     .f-dimensoes { grid-area: dimensoes; }
     .f-nome { grid-area: nome; }
@@ -863,8 +908,6 @@
     .dim-hint.ok { color: #a8e6bf; }
 
     .dim-hint.aviso { color: #ffd28a; }
-
-    .dim-sub { margin-top: 8px; }
 
     .quote-actions {
       display: flex;
@@ -1122,10 +1165,12 @@
       .reel-error { width: 203px; }
       .reel-play .play { width: 46px; height: 46px; }
       .quote { padding: 24px 18px; border-radius: 16px; }
-      .quote-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas: "tipo" "veiculo" "dimensoes" "nome" "email" "mensagem" "peso";
-      }
+      .quote-tabs { width: 100%; }
+      .quote-tab { flex: 1 1 0; padding: 10px 12px; }
+      .quote-grid { grid-template-columns: 1fr; }
+      .quote-grid-merc { grid-template-areas: "dimensoes" "peso"; }
+      .quote-grid-veic { grid-template-areas: "veiculo" "dimensoes"; }
+      .quote-grid-comum { grid-template-areas: "nome" "email" "mensagem"; }
       .field textarea { min-height: 110px; }
       .hero-photo { justify-self: center; }
       .section-head { margin-bottom: 28px; }
@@ -1338,26 +1383,53 @@
         </div>
 
         <form class="quote" id="quote-form">
-          <div class="quote-grid">
-            <label class="field f-tipo">
-              <span>Tipologia</span>
-              <select name="tipologia">
-                <option value="Transporte terrestre" selected>Transporte terrestre</option>
-              </select>
-            </label>
-            <div class="field f-dimensoes">
-              <label class="field-label" for="veiculo">Veículo (carro ou carrinha)</label>
-              <input type="text" id="veiculo" name="veiculo" list="veiculos" autocomplete="off" placeholder="Ex.: Renault Clio ou Citroën Berlingo" />
-              <p class="dim-hint" id="dim-hint" aria-live="polite">Escolha um modelo da lista e as dimensões são preenchidas automaticamente.</p>
-              <label class="field-label dim-sub" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
-              <div class="dim-list" id="dim-list">
-                <div class="dim-row">
-                  <input type="text" id="dimensao-1" name="dimensoes" placeholder="Ex.: 120 × 80 × 100" />
+          <div class="quote-tabs" role="tablist" aria-label="Tipo de pedido">
+            <button class="quote-tab" type="button" role="tab" id="tab-mercadoria" aria-controls="painel-mercadoria" aria-selected="true">Mercadoria</button>
+            <button class="quote-tab" type="button" role="tab" id="tab-veiculos" aria-controls="painel-veiculos" aria-selected="false" tabindex="-1">Veículos</button>
+          </div>
+          <input type="hidden" name="tipologia" value="Transporte terrestre" />
+
+          <div class="quote-panel" id="painel-mercadoria" role="tabpanel" aria-labelledby="tab-mercadoria">
+            <input type="hidden" name="tipo" value="Mercadoria normal" />
+            <div class="quote-grid quote-grid-merc">
+              <div class="field f-dimensoes">
+                <label class="field-label" for="dimensao-m1">Dimensões (C×L×A) (cm)</label>
+                <div class="dim-list" id="dim-list-merc">
+                  <div class="dim-row">
+                    <input type="text" id="dimensao-m1" name="dimensoes" placeholder="Ex.: 120 × 80 × 100" />
+                  </div>
                 </div>
+                <button class="dim-add" type="button" id="dim-add-merc">+ Adicionar outra dimensão</button>
               </div>
-              <button class="dim-add" type="button" id="dim-add">+ Adicionar outra dimensão</button>
-              <datalist id="veiculos"></datalist>
+              <label class="field f-peso">
+                <span>Peso bruto (kg)</span>
+                <input type="text" name="peso" inputmode="decimal" placeholder="Ex.: 1200" />
+              </label>
             </div>
+          </div>
+
+          <div class="quote-panel" id="painel-veiculos" role="tabpanel" aria-labelledby="tab-veiculos" hidden>
+            <input type="hidden" name="tipo" value="Veículo" disabled />
+            <div class="quote-grid quote-grid-veic">
+              <div class="field f-veiculo">
+                <label class="field-label" for="veiculo">Veículo (carro ou carrinha)</label>
+                <input type="text" id="veiculo" name="veiculo" list="veiculos" autocomplete="off" placeholder="Ex.: Renault Clio ou Citroën Berlingo" disabled />
+                <p class="dim-hint" id="dim-hint" aria-live="polite">Escolha um modelo da lista e as dimensões são preenchidas automaticamente.</p>
+              </div>
+              <div class="field f-dimensoes">
+                <label class="field-label" for="dimensao-1">Dimensões (C×L×A) (cm)</label>
+                <div class="dim-list" id="dim-list">
+                  <div class="dim-row">
+                    <input type="text" id="dimensao-1" name="dimensoes" placeholder="Ex.: 405 × 180 × 144" disabled />
+                  </div>
+                </div>
+                <button class="dim-add" type="button" id="dim-add" disabled>+ Adicionar outra dimensão</button>
+                <datalist id="veiculos"></datalist>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-grid quote-grid-comum">
             <label class="field f-nome">
               <span>Nome</span>
               <input type="text" name="nome" autocomplete="name" placeholder="O seu nome" required />
@@ -1368,11 +1440,7 @@
             </label>
             <label class="field f-mensagem">
               <span>Mensagem</span>
-              <textarea name="mensagem" rows="4" placeholder="Ex.: transportar um carro de Fafe para Paris"></textarea>
-            </label>
-            <label class="field f-peso">
-              <span>Peso bruto (kg)</span>
-              <input type="text" name="peso" inputmode="decimal" placeholder="Ex.: 1200" />
+              <textarea name="mensagem" rows="4" placeholder="Ex.: paletes de Fafe para Paris ou transportar um carro"></textarea>
             </label>
           </div>
 
@@ -1676,18 +1744,18 @@
       const WHATSAPP = '351931166548';
       let clickedButton = 'email';
 
-      // Dimensões: permite acrescentar várias (ex.: várias paletes).
+      // Dimensões: permite acrescentar várias linhas (paletes ou veículos).
       const dimList = document.getElementById('dim-list');
-      const dimAdd = document.getElementById('dim-add');
-      if (dimList && dimAdd) {
-        dimAdd.addEventListener('click', () => {
+      const ligarDimensoes = (lista, botao, exemplo, rotulo) => {
+        if (!lista || !botao) return;
+        botao.addEventListener('click', () => {
           const row = document.createElement('div');
           row.className = 'dim-row';
           const input = document.createElement('input');
           input.type = 'text';
           input.name = 'dimensoes';
-          input.placeholder = 'Ex.: 120 × 80 × 100';
-          input.setAttribute('aria-label', 'Outra dimensão (C×L×A) (cm)');
+          input.placeholder = exemplo;
+          input.setAttribute('aria-label', rotulo);
           const remove = document.createElement('button');
           remove.type = 'button';
           remove.className = 'dim-remove';
@@ -1695,10 +1763,12 @@
           remove.textContent = '×';
           remove.addEventListener('click', () => row.remove());
           row.append(input, remove);
-          dimList.append(row);
+          lista.append(row);
           input.focus();
         });
-      }
+      };
+      ligarDimensoes(document.getElementById('dim-list-merc'), document.getElementById('dim-add-merc'), 'Ex.: 120 × 80 × 100', 'Outra dimensão (C×L×A) (cm)');
+      ligarDimensoes(dimList, document.getElementById('dim-add'), 'Ex.: 405 × 180 × 144', 'Outra dimensão do veículo (C×L×A) (cm)');
 
       // Base de veículos: dimensões aproximadas C × L × A (cm).
       const VEICULOS = {
@@ -1939,6 +2009,31 @@
         veiculo.addEventListener('change', aplicar);
       }
 
+      // Abas: Mercadoria / Veículos.
+      const tabs = Array.from(form.querySelectorAll('.quote-tab'));
+      const paineis = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+      const ativarAba = (idx) => {
+        tabs.forEach((t, i) => {
+          const ativa = i === idx;
+          t.setAttribute('aria-selected', ativa ? 'true' : 'false');
+          t.tabIndex = ativa ? 0 : -1;
+          if (!paineis[i]) return;
+          paineis[i].hidden = !ativa;
+          paineis[i].querySelectorAll('input, select, textarea, button').forEach((c) => { c.disabled = !ativa; });
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => ativarAba(i));
+        t.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          ativarAba(next);
+          tabs[next].focus();
+        });
+      });
+      if (tabs.length) ativarAba(0);
+
       // Fallback para navegadores antigos que não preenchem event.submitter.
       form.addEventListener('click', (event) => {
         const button = event.target.closest('button[name="canal"]');
@@ -1951,6 +2046,7 @@
         const dimensoes = data.getAll('dimensoes').map((value) => String(value || '').trim()).filter(Boolean);
         const lines = [
           ['Tipologia', data.get('tipologia')],
+          ['Tipo', data.get('tipo')],
           ['Veículo', data.get('veiculo')],
           ...dimensoes.map((value, i) => [
             dimensoes.length > 1 ? 'Dimensões ' + (i + 1) + ' (C×L×A, cm)' : 'Dimensões (C×L×A, cm)',
