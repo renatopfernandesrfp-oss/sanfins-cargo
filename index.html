@@ -862,6 +862,8 @@
 
     .dim-hint.ok { color: #a8e6bf; }
 
+    .dim-hint.aviso { color: #ffd28a; }
+
     .dim-sub { margin-top: 8px; }
 
     .quote-actions {
@@ -1706,6 +1708,8 @@
         'Citroën C3 Aircross': '415 × 176 × 164',
         'Citroën C4': '436 × 180 × 153',
         'Citroën C5 Aircross': '450 × 184 × 169',
+        'Citroën C3 Picasso': '408 × 173 × 162',
+        'Citroën C4 Picasso': '444 × 183 × 163',
         'Peugeot 107': '343 × 163 × 147',
         'Peugeot 208': '406 × 175 × 143',
         'Peugeot 2008': '430 × 177 × 153',
@@ -1720,6 +1724,8 @@
         'Renault Scenic': '441 × 187 × 165',
         'Renault Kadjar': '445 × 184 × 161',
         'Renault Zoe': '408 × 179 × 156',
+        'Renault Espace': '485 × 187 × 168',
+        'Dacia Lodgy': '450 × 175 × 168',
         'Volkswagen Polo': '405 × 175 × 145',
         'Volkswagen Golf': '428 × 179 × 146',
         'Volkswagen T-Cross': '411 × 176 × 158',
@@ -1727,11 +1733,13 @@
         'Volkswagen Tiguan': '451 × 184 × 165',
         'Volkswagen Passat': '477 × 183 × 148',
         'Volkswagen ID.3': '426 × 181 × 155',
+        'Volkswagen Sharan': '485 × 190 × 172',
         'Opel Corsa': '406 × 177 × 143',
         'Opel Astra': '437 × 186 × 144',
         'Opel Mokka': '415 × 179 × 153',
         'Opel Crossland': '422 × 177 × 160',
         'Opel Grandland': '448 × 184 × 161',
+        'Opel Zafira': '466 × 188 × 169',
         'Toyota Aygo X': '370 × 174 × 151',
         'Toyota Yaris': '394 × 174 × 150',
         'Toyota Yaris Cross': '418 × 177 × 159',
@@ -1743,6 +1751,7 @@
         'Ford Focus': '438 × 183 × 145',
         'Ford Puma': '419 × 181 × 154',
         'Ford Kuga': '461 × 188 × 168',
+        'Ford Galaxy': '485 × 192 × 175',
         'Ford Ranger (pickup)': '536 × 186 × 185',
         'Dacia Sandero': '409 × 185 × 150',
         'Dacia Duster': '434 × 180 × 169',
@@ -1755,6 +1764,7 @@
         'Seat Leon': '437 × 180 × 146',
         'Seat Arona': '414 × 178 × 156',
         'Seat Ateca': '438 × 184 × 160',
+        'Seat Alhambra': '485 × 190 × 172',
         'Cupra Formentor': '445 × 184 × 151',
         'Škoda Fabia': '400 × 178 × 147',
         'Škoda Octavia': '469 × 183 × 147',
@@ -1811,12 +1821,15 @@
         'Renault Master (carrinha)': '555 × 207 × 252',
         'Peugeot Partner (carrinha)': '440 × 185 × 180',
         'Peugeot Expert (carrinha)': '496 × 192 × 190',
+        'Peugeot Traveller (carrinha)': '496 × 192 × 190',
         'Peugeot Boxer (carrinha)': '541 × 205 × 252',
         'Citroën Berlingo (carrinha)': '440 × 185 × 180',
         'Citroën Jumpy (carrinha)': '496 × 192 × 190',
+        'Citroën Spacetourer (carrinha)': '496 × 192 × 190',
         'Citroën Jumper (carrinha)': '541 × 205 × 252',
         'Volkswagen Caddy (carrinha)': '450 × 186 × 180',
         'Volkswagen Transporter (carrinha)': '490 × 190 × 197',
+        'Volkswagen Multivan (carrinha)': '490 × 190 × 197',
         'Volkswagen Crafter (carrinha)': '599 × 204 × 236',
         'Ford Transit Custom (carrinha)': '497 × 199 × 197',
         'Ford Transit (carrinha)': '553 × 206 × 254',
@@ -1830,8 +1843,11 @@
         'Mercedes Sprinter (carrinha)': '593 × 202 × 243',
         'Iveco Daily (carrinha)': '600 × 201 × 252',
       };
-      const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-      const base = Object.keys(VEICULOS).map((nome) => ({ nome, chave: norm(nome), dims: VEICULOS[nome] }));
+      const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      const STOPS = ['de', 'da', 'do', 'dos', 'das'];
+      const toks = (s) => norm(s).split(' ').filter(Boolean).map((t) => (t === 'vw' ? 'volkswagen' : t)).filter((t) => t && t !== 'benz' && !STOPS.includes(t));
+      const ruido = (t) => /^(?:[1-9]|i{1,3}|iv|v|vi{1,3}|gt|gti|gtd|tdi|tsi|tfsi|hdi|bluehdi|dci|puretech|hybrid|hibrido|eletrico|electric|diesel|gasolina|manual|auto|automatico|sport|sports|sw|touring|hatch|hatchback|sedan|berlina|van|carrinha|pickup|4x4|2wd|4wd)$/.test(t) || /^(19|20)\d{2}$/.test(t);
+      const base = Object.keys(VEICULOS).map((nome) => ({ nome, tokens: toks(nome), dims: VEICULOS[nome] }));
       const datalist = document.getElementById('veiculos');
       if (datalist) {
         base.forEach((v) => {
@@ -1840,22 +1856,64 @@
           datalist.append(option);
         });
       }
+      const procurar = (lista) => {
+        if (!lista.length) return null;
+        let melhor = null;
+        let melhorPonto = 99;
+        let empate = false;
+        base.forEach((v) => {
+          const k = v.tokens;
+          const todosK = k.every((t) => lista.includes(t));
+          const todosI = lista.every((t) => k.includes(t));
+          if (!todosK && !todosI) return;
+          const ponto = (todosK ? lista.length - k.length : k.length - lista.length) + (todosK ? 0 : 0.5);
+          if (ponto < melhorPonto) { melhor = v; melhorPonto = ponto; empate = false; }
+          else if (ponto === melhorPonto) { empate = true; }
+        });
+        return empate ? null : melhor;
+      };
       const acharVeiculo = (texto) => {
-        const t = norm(texto);
-        if (!t) return null;
-        const exato = base.find((v) => v.chave === t);
-        if (exato) return exato;
-        if (t.length < 3) return null;
-        const achados = base.filter((v) => v.chave.includes(t) || (t.length >= 5 && t.includes(v.chave)));
-        return achados.length === 1 ? achados[0] : null;
+        const todos = toks(texto);
+        if (norm(texto).length < 2 || !todos.length) return null;
+        const direto = procurar(todos);
+        if (direto) return direto;
+        const uteis = todos.filter((t) => !ruido(t));
+        if (uteis.length && uteis.length !== todos.length) {
+          const semRuido = procurar(uteis);
+          if (semRuido) return semRuido;
+        }
+        // Códigos de motor: BMW 320d -> Série 3; Mercedes C220 -> Classe C.
+        if (todos.includes('bmw')) {
+          const motor = todos.find((t) => /^\d{3}[a-z]{0,2}$/.test(t));
+          if (motor) {
+            const achados = base.filter((v) => v.tokens.includes('bmw') && v.tokens.includes(motor[0]));
+            if (achados.length === 1) return achados[0];
+          }
+        }
+        const mercedesCod = todos.find((t) => /^[abce]\d{2,3}$/.test(t));
+        if (mercedesCod && (todos.includes('mercedes') || todos.length === 1)) {
+          const achados = base.filter((v) => v.tokens.includes('mercedes') && v.tokens.includes(mercedesCod[0]));
+          if (achados.length === 1) return achados[0];
+        }
+        if (todos.includes('mercedes')) {
+          const letra = todos.find((t) => /^[abce]$/.test(t));
+          if (letra) {
+            const achados = base.filter((v) => v.tokens.includes('mercedes') && v.tokens.includes('classe') && v.tokens.includes(letra));
+            if (achados.length === 1) return achados[0];
+          }
+        }
+        return null;
       };
       const veiculo = document.getElementById('veiculo');
       const dimHint = document.getElementById('dim-hint');
-      const hintVazio = dimHint ? dimHint.textContent : '';
+      const HINT_VAZIO = dimHint ? dimHint.textContent : '';
+      const HINT_OK = 'Dimensões aproximadas preenchidas a partir do veículo. Pode corrigi-las.';
+      const HINT_NAO = 'Modelo ainda não reconhecido. Escolha uma opção da lista ou escreva as dimensões à mão.';
       let autoDim = '';
       if (veiculo && dimList) {
         const aplicar = () => {
-          const v = acharVeiculo(veiculo.value);
+          const texto = veiculo.value.trim();
+          const v = acharVeiculo(texto);
           const primeiro = dimList.querySelector('input[name="dimensoes"]');
           if (v) {
             if (primeiro && (!primeiro.value.trim() || primeiro.value.trim() === autoDim)) {
@@ -1863,15 +1921,17 @@
               autoDim = v.dims;
             }
             if (dimHint) {
-              dimHint.textContent = 'Dimensões aproximadas preenchidas a partir do veículo. Pode corrigi-las.';
+              dimHint.textContent = HINT_OK;
               dimHint.classList.add('ok');
+              dimHint.classList.remove('aviso');
             }
           } else {
             if (primeiro && autoDim && primeiro.value.trim() === autoDim) primeiro.value = '';
             autoDim = '';
             if (dimHint) {
-              dimHint.textContent = hintVazio;
+              dimHint.textContent = texto ? HINT_NAO : HINT_VAZIO;
               dimHint.classList.remove('ok');
+              dimHint.classList.toggle('aviso', Boolean(texto));
             }
           }
         };
