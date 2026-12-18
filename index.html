@@ -1052,6 +1052,22 @@
       .section-head { margin-bottom: 28px; }
       section { padding: 52px 0; }
     }
+
+    /* Em ecrãs largos, o hero adapta-se à altura da janela para os botões ficarem visíveis. */
+    @media (min-width: 961px) {
+      .hero {
+        padding: clamp(28px, 5.5vh, 88px) 0 clamp(32px, 6vh, 96px);
+      }
+      .hero-grid { gap: clamp(24px, 3vw, 48px); }
+      .hero .welcome { font-size: clamp(1.1rem, min(2.6vw, 3.4vh), 1.6rem); }
+      .hero h1 { font-size: clamp(2rem, min(5vw, 6vh), 3.3rem); }
+      .hero p {
+        margin-top: clamp(12px, 2vh, 20px);
+        font-size: clamp(1rem, min(1.4vw, 2.4vh), 1.08rem);
+      }
+      .actions { margin-top: clamp(16px, 3.2vh, 34px); }
+      .hero-photo { max-width: min(420px, 50vh); }
+    }
   </style>
 </head>
 <body>
