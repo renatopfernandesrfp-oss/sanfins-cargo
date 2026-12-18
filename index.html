@@ -485,7 +485,7 @@
       display: block;
     }
 
-    .gallery-nav {
+    .slide-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
@@ -503,24 +503,24 @@
       z-index: 2;
     }
 
-    .gallery-nav:hover,
-    .gallery-nav:focus-visible {
+    .slide-nav:hover,
+    .slide-nav:focus-visible {
       background: var(--red);
       color: var(--white);
       border-color: var(--red);
     }
 
-    .gallery-prev { left: 14px; }
-    .gallery-next { right: 14px; }
+    .slide-prev { left: 14px; }
+    .slide-next { right: 14px; }
 
-    .gallery-dots {
+    .slide-dots {
       display: flex;
       justify-content: center;
       gap: 8px;
       margin-top: 14px;
     }
 
-    .gallery-dots button {
+    .slide-dots button {
       width: 10px;
       height: 10px;
       padding: 0;
@@ -531,13 +531,31 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .gallery-dots button[aria-current="true"] {
+    .slide-dots button[aria-current="true"] {
       background: var(--red);
       transform: scale(1.25);
     }
 
+    .reels-wrap .slide-nav {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: none;
+    }
+
+    .reels-wrap .slide-nav:hover,
+    .reels-wrap .slide-nav:focus-visible {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .reels-wrap .slide-dots button { background: rgba(255, 255, 255, 0.3); }
+    .reels-wrap .slide-dots button[aria-current="true"] { background: var(--red-bright); }
+
     @media (prefers-reduced-motion: reduce) {
-      .gallery { scroll-behavior: auto; }
+      .gallery,
+      .reels { scroll-behavior: auto; }
     }
 
     /* ---------- Vídeos ---------- */
@@ -553,34 +571,46 @@
     .videos h2 { color: var(--white); }
     .videos .lead { color: rgba(255, 255, 255, 0.76); }
 
-    .reels {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
+    .reels-wrap {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
+    .reels {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 8px 0 18px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .reels::-webkit-scrollbar { display: none; }
+
     .reel {
-      flex: 0 1 220px;
-      max-width: 220px;
-      aspect-ratio: 9 / 16;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+      flex: 0 0 100%;
+      margin: 0;
+      scroll-snap-align: center;
+      display: flex;
+      justify-content: center;
     }
 
     .reel-play {
       display: block;
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: 440px;
+      aspect-ratio: 9 / 16;
       padding: 0;
-      border: 0;
-      background: none;
+      background: #000;
       cursor: pointer;
       position: relative;
       color: inherit;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
     }
 
     .reel-play img {
@@ -619,15 +649,20 @@
 
     .reel video {
       display: block;
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: 440px;
+      aspect-ratio: 9 / 16;
       object-fit: cover;
       background: #000;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
     }
 
     .reel-error {
-      width: 100%;
-      height: 100%;
+      width: 248px;
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -980,11 +1015,12 @@
       nav a { font-size: 12px; padding: 5px 0; white-space: nowrap; }
       section[id] { scroll-margin-top: 112px; }
       .gallery { border-radius: 10px; }
-      .gallery-nav { width: 36px; height: 36px; }
-      .gallery-prev { left: 8px; }
-      .gallery-next { right: 8px; }
-      .reels { gap: 12px; }
-      .reel { flex: 0 1 calc(50% - 6px); max-width: none; border-radius: 12px; }
+      .slide-nav { width: 36px; height: 36px; }
+      .slide-prev { left: 8px; }
+      .slide-next { right: 8px; }
+      .reel-play,
+      .reel video { height: 360px; border-radius: 12px; }
+      .reel-error { width: 203px; }
       .reel-play .play { width: 46px; height: 46px; }
       .quote { padding: 24px 18px; border-radius: 16px; }
       .quote-grid {
@@ -1116,13 +1152,13 @@
               <img src="images/carro-franca-portugal.webp" alt="Carro carregado para transporte de França para Portugal" loading="lazy" decoding="async" width="900" height="900" />
             </figure>
           </div>
-          <button class="gallery-nav gallery-prev" type="button" aria-label="Foto anterior">
+          <button class="slide-nav slide-prev" type="button" aria-label="Foto anterior">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
-          <button class="gallery-nav gallery-next" type="button" aria-label="Foto seguinte">
+          <button class="slide-nav slide-next" type="button" aria-label="Foto seguinte">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <div class="gallery-dots" aria-label="Escolher foto"></div>
+          <div class="slide-dots" aria-label="Escolher foto"></div>
         </div>
       </div>
     </section>
@@ -1136,7 +1172,8 @@
           <p class="lead">Publicados na página do Facebook da empresa. Escolha um vídeo para ver.</p>
         </div>
 
-        <div class="reels">
+        <div class="reels-wrap" role="region" aria-roledescription="carrossel" aria-label="Vídeos da Sanfins Cargo">
+          <div class="reels" id="reels-track" tabindex="0" aria-label="Capas de vídeo. Use as setas para mudar de vídeo.">
           <figure class="reel">
             <button class="reel-play" type="button" data-video="images/video-1.mp4" data-title="Transporte de carros de França para Portugal" aria-label="Ver vídeo: transporte de carros de França para Portugal">
               <img src="images/video-1.webp" alt="Camião da Sanfins Cargo com rampa para carregar carros, de França para Portugal" width="360" height="640" loading="lazy" decoding="async" />
@@ -1155,6 +1192,14 @@
               <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             </button>
           </figure>
+          </div>
+          <button class="slide-nav slide-prev" type="button" aria-label="Vídeo anterior">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="slide-nav slide-next" type="button" aria-label="Vídeo seguinte">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <div class="slide-dots" aria-label="Escolher vídeo"></div>
         </div>
 
         <p class="reels-more">
@@ -1372,67 +1417,77 @@
 
   <script>
     (() => {
-      const track = document.getElementById('gallery-track');
-      if (!track) return;
-      const slides = Array.from(track.querySelectorAll('.shot'));
-      const dotsWrap = document.querySelector('.gallery-dots');
-      const prev = document.querySelector('.gallery-prev');
-      const next = document.querySelector('.gallery-next');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let index = 0;
-      let timer = null;
+      function carousel(trackId, delay, label) {
+        const track = document.getElementById(trackId);
+        if (!track) return;
+        const wrap = track.parentElement;
+        const slides = Array.from(track.children);
+        const dotsWrap = wrap.querySelector('.slide-dots');
+        const prev = wrap.querySelector('.slide-prev');
+        const next = wrap.querySelector('.slide-next');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let index = 0;
+        let timer = null;
 
-      slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' de ' + slides.length);
-        dot.addEventListener('click', () => { go(i); start(); });
-        dotsWrap.appendChild(dot);
-      });
-      const dots = Array.from(dotsWrap.children);
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', 'Ver ' + label + ' ' + (i + 1) + ' de ' + slides.length);
+          dot.addEventListener('click', () => { go(i); start(); });
+          dotsWrap.appendChild(dot);
+        });
+        const dots = Array.from(dotsWrap.children);
 
-      function update() {
-        dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
-      }
+        function videoPlaying() {
+          return Array.from(track.querySelectorAll('video')).some((v) => !v.paused && !v.ended);
+        }
 
-      function go(i) {
-        index = (i + slides.length) % slides.length;
-        track.scrollTo({ left: index * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+        function update() {
+          dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
+        }
+
+        function go(i) {
+          index = (i + slides.length) % slides.length;
+          track.scrollTo({ left: index * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+          update();
+        }
+
+        function stop() {
+          clearInterval(timer);
+          timer = null;
+        }
+
+        function start() {
+          if (reduce.matches) return;
+          stop();
+          timer = setInterval(() => { if (!videoPlaying()) go(index + 1); }, delay);
+        }
+
+        prev.addEventListener('click', () => { go(index - 1); start(); });
+        next.addEventListener('click', () => { go(index + 1); start(); });
+        track.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); start(); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); start(); }
+        });
+        track.addEventListener('scroll', () => {
+          const i = Math.round(track.scrollLeft / track.clientWidth);
+          if (i !== index && i >= 0 && i < slides.length) { index = i; update(); }
+        }, { passive: true });
+        track.addEventListener('pointerdown', stop);
+        track.addEventListener('pointerup', start);
+        track.addEventListener('mouseenter', stop);
+        track.addEventListener('mouseleave', start);
+        track.addEventListener('focusin', stop);
+        track.addEventListener('focusout', start);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+        window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' }));
+
         update();
+        start();
       }
 
-      function stop() {
-        clearInterval(timer);
-        timer = null;
-      }
-
-      function start() {
-        if (reduce.matches) return;
-        stop();
-        timer = setInterval(() => go(index + 1), 4500);
-      }
-
-      prev.addEventListener('click', () => { go(index - 1); start(); });
-      next.addEventListener('click', () => { go(index + 1); start(); });
-      track.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); start(); }
-        if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); start(); }
-      });
-      track.addEventListener('scroll', () => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        if (i !== index && i >= 0 && i < slides.length) { index = i; update(); }
-      }, { passive: true });
-      track.addEventListener('pointerdown', stop);
-      track.addEventListener('pointerup', start);
-      track.addEventListener('mouseenter', stop);
-      track.addEventListener('mouseleave', start);
-      track.addEventListener('focusin', stop);
-      track.addEventListener('focusout', start);
-      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-      window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' }));
-
-      update();
-      start();
+      carousel('gallery-track', 4500, 'foto');
+      carousel('reels-track', 5000, 'vídeo');
     })();
   </script>
 
