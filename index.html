@@ -230,6 +230,11 @@
         var(--blue-deep);
       color: var(--white);
       padding: clamp(12px, 7.5vh, 88px) 0 clamp(14px, 8vh, 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - var(--header-h, 72px));
+      min-height: calc(100svh - var(--header-h, 72px));
       position: relative;
       overflow: hidden;
     }
@@ -1459,6 +1464,17 @@
       <span>NIF 514 594 110 · Fafe, Portugal</span>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const header = document.querySelector('header');
+      if (!header) return;
+      const set = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+      set();
+      window.addEventListener('resize', set);
+      if ('ResizeObserver' in window) new ResizeObserver(set).observe(header);
+    })();
+  </script>
 
   <script>
     (() => {
