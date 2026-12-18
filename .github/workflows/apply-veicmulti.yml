@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Apply patch
         run: |
-          base64 -d .patch.b64 | gunzip > .veicmulti.patch
+          gunzip -c .patch.b64 > .veicmulti.patch
           git apply --check .veicmulti.patch
           git apply .veicmulti.patch
       - name: Commit
