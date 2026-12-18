@@ -3,9 +3,1336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanfins Cargo — site em publicação</title>
+  <title>Sanfins Cargo — Transportes Rodoviários de Mercadorias · Fafe</title>
+  <meta name="description" content="Sanfins Cargo – Sociedade Unipessoal, Lda. Transportes rodoviários nacionais e internacionais de mercadorias, com sede em Fafe. Contactos e localização." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <style>
+    :root {
+      --blue: #0a2a7a;
+      --blue-deep: #061c56;
+      --blue-soft: #1b3f9a;
+      --red: #b8251a;
+      --red-dark: #9a1c12;
+      --red-bright: #ff6f61;
+      --light: #f3f6fc;
+      --white: #ffffff;
+      --text: #16233f;
+      --muted: #56637d;
+      --border: #dde4f2;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(14, 27, 44, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      flex: none;
+    }
+
+    .mark.logo {
+      width: 96px;
+      height: 42px;
+      background: #fff;
+      overflow: hidden;
+      position: relative;
+      display: block;
+    }
+
+    .mark.logo img {
+      position: absolute;
+      left: 0;
+      top: -27px;
+      width: 96px;
+      height: 96px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--white);
+      border-color: var(--red-bright);
+    }
+
+    /* ---------- Aviso ---------- */
+    .notice-bar {
+      background: linear-gradient(90deg, var(--red-dark), var(--red) 60%, #c52d20);
+      color: var(--white);
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .notice-bar .wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+    }
+
+    .notice-badge {
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+    }
+
+    .notice-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 900px;
+    }
+
+    .notice-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffdcd7;
+    }
+
+    .notice-text span { font-weight: 500; }
+    .notice-text strong { font-weight: 800; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(255, 111, 97, 0.24), transparent 60%),
+        radial-gradient(700px 380px at 0% 110%, rgba(27, 63, 154, 0.55), transparent 60%),
+        var(--blue-deep);
+      color: var(--white);
+      padding: 88px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--red) 0 18px,
+        var(--blue-deep) 18px 36px
+      );
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 12px;
+    }
+
+    .hero .welcome {
+      font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin: 0 0 8px;
+    }
+
+    .tag::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--red-bright);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      font-weight: 800;
+    }
+
+    .hero h1 span { color: var(--red-bright); }
+
+    .hero p {
+      margin-top: 20px;
+      max-width: 560px;
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: var(--red-dark); }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      color: var(--white);
+    }
+
+    .btn-ghost:hover { border-color: var(--white); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-width: 420px;
+      justify-self: end;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 78px 0; }
+
+    section[id] { scroll-margin-top: 84px; }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--blue);
+    }
+
+    .lead {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* ---------- Services ---------- */
+    .routes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .routes-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-right: 4px;
+    }
+
+    .chip {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      background: var(--white);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 14px 34px rgba(10, 42, 122, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #fdeae8;
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Gallery ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .shot {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .shot img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .shot:hover img { transform: scale(1.03); }
+
+    /* ---------- Vídeos ---------- */
+    .videos {
+      background:
+        radial-gradient(800px 380px at 10% 0%, rgba(255, 111, 97, 0.16), transparent 60%),
+        radial-gradient(700px 380px at 100% 100%, rgba(27, 63, 154, 0.55), transparent 60%),
+        var(--blue-deep);
+      color: var(--white);
+    }
+
+    .videos .eyebrow { color: var(--red-bright); }
+    .videos h2 { color: var(--white); }
+    .videos .lead { color: rgba(255, 255, 255, 0.76); }
+
+    .reels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .reel {
+      flex: 0 1 220px;
+      max-width: 220px;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .reel-play {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      color: inherit;
+    }
+
+    .reel-play img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .reel-play:hover img { transform: scale(1.03); }
+
+    .reel-play .play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(184, 37, 26, 0.92);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .reel-play:hover .play,
+    .reel-play:focus-visible .play {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--red);
+    }
+
+    .reel-play:focus-visible { outline: 2px solid var(--red-bright); outline-offset: -2px; }
+
+    .reel video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .reel-error {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .reel-error a {
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--red-bright);
+      text-underline-offset: 3px;
+    }
+
+    .reels-more {
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .reels-more a {
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14.5px;
+      text-decoration: underline;
+      text-decoration-color: var(--red-bright);
+      text-underline-offset: 4px;
+    }
+
+    .reels-more a:hover { color: var(--red-bright); }
+
+    /* ---------- Orçamento ---------- */
+    .quote {
+      background:
+        radial-gradient(700px 300px at 100% 0%, rgba(255, 111, 97, 0.15), transparent 60%),
+        radial-gradient(600px 300px at 0% 100%, rgba(27, 63, 154, 0.6), transparent 60%),
+        var(--blue-deep);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 36px 34px;
+      box-shadow: 0 22px 50px rgba(6, 28, 86, 0.18);
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "tipo dimensoes"
+        "nome email"
+        "peso mensagem";
+      gap: 16px 20px;
+    }
+
+    .f-tipo { grid-area: tipo; }
+    .f-dimensoes { grid-area: dimensoes; }
+    .f-nome { grid-area: nome; }
+    .f-email { grid-area: email; }
+    .f-mensagem { grid-area: mensagem; }
+    .f-peso { grid-area: peso; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--text);
+      background: var(--white);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .field textarea { flex: 1; min-height: 130px; resize: vertical; }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: #8a94a8; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--red-bright);
+    }
+
+    .quote-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--red);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-send:hover { background: var(--red-dark); }
+
+    .btn-send.wa-send {
+      background: #25d366;
+      color: var(--blue-deep);
+    }
+
+    .btn-send.wa-send:hover { background: #1fbe59; }
+
+    .btn-send:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+    .quote-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #fdeae8;
+      border: 1px solid #f5c8c3;
+      border-left: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+    }
+
+    .notice .notice-icon { color: var(--red); flex: none; margin-top: 2px; }
+
+    .notice h3 {
+      color: var(--red-dark);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .notice p {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .notice p + p { margin-top: 4px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+    }
+
+    .panel h3 {
+      color: var(--blue);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .item:first-of-type { border-top: 0; padding-top: 0; }
+
+    .item .icon {
+      width: 38px;
+      height: 38px;
+      margin: 0;
+      flex: none;
+      background: #e9effb;
+      color: var(--blue);
+    }
+
+    .item .label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .item .value {
+      font-size: 0.98rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .item a.value {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--red);
+      text-underline-offset: 3px;
+    }
+
+    .phones {
+      display: grid;
+      gap: 2px;
+      justify-items: start;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pending {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #8f1a11;
+      background: #fde8e6;
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    .big-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .big-link:hover { background: var(--blue-soft); }
+
+    .big-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .big-links .big-link { margin-top: 0; }
+
+    .big-link.wa {
+      background: #25d366;
+      color: var(--blue-deep);
+    }
+
+    .big-link.wa:hover { background: #1fbe59; }
+
+    .map-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--white);
+      height: 100%;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-frame iframe {
+      border: 0;
+      width: 100%;
+      flex: 1;
+      min-height: 320px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--blue-deep);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 30px 0;
+      font-size: 13.5px;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer strong { color: var(--white); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-photo { max-width: 340px; justify-self: start; }
+    }
+
+    @media (max-width: 640px) {
+      .notice-bar { font-size: 14.5px; }
+      .notice-bar .wrap { align-items: flex-start; gap: 11px; padding: 13px 0; }
+      .notice-badge { width: 34px; height: 34px; }
+      .bar { flex-wrap: wrap; padding: 10px 0 8px; row-gap: 6px; }
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      nav a { font-size: 12px; padding: 5px 0; white-space: nowrap; }
+      section[id] { scroll-margin-top: 112px; }
+      .gallery { gap: 10px; }
+      .shot { border-radius: 10px; }
+      .reels { gap: 12px; }
+      .reel { flex: 0 1 calc(50% - 6px); max-width: none; border-radius: 12px; }
+      .reel-play .play { width: 46px; height: 46px; }
+      .quote { padding: 24px 18px; border-radius: 16px; }
+      .quote-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "tipo" "dimensoes" "nome" "email" "mensagem" "peso";
+      }
+      .field textarea { min-height: 110px; }
+      .hero { padding: 56px 0 66px; }
+      .hero-photo { justify-self: center; }
+      .section-head { margin-bottom: 28px; }
+      section { padding: 52px 0; }
+    }
+  </style>
 </head>
 <body>
-  <p>Sanfins Cargo — site em publicação. Substitua este ficheiro pelo index.html do site.</p>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio" aria-label="Sanfins Cargo — início">
+        <span class="mark logo"><img src="images/logo.webp" alt="Logótipo Sanfins Cargo" width="192" height="192" /></span>
+        <span>
+          <strong>SANFINS CARGO</strong>
+          <small>Sociedade Unipessoal, Lda · Fafe</small>
+        </span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Transportes</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="tag">Fafe · Portugal</p>
+          <p class="welcome">Bem-vindo à Sanfins Cargo</p>
+          <h1>Transportes rodoviários de mercadorias <span>nacionais e internacionais</span>.</h1>
+          <p>
+            A Sanfins Cargo, Sociedade Unipessoal, Lda está sedeada em Fafe. Transporta
+            mercadorias e carros em Portugal e entre França e Portugal, com rotas
+            semanais a Bordéus, Toulouse, Paris e Orléans. Para carregar os carros, dispõe
+            de rampas próprias.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contactos">Ver contactos</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Principal%20344%2C%204820-537%20Moreira%20do%20Rei%2C%20Fafe" target="_blank" rel="noopener">Obter direções</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="images/camioes.webp" alt="Três camiões Sanfins Cargo estacionados" width="900" height="900" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Atividade</p>
+          <h2>Transporte de mercadorias e de carros com instalações em Fafe</h2>
+          <p class="lead">
+            Empresa constituída em outubro de 2017, registada com o CAE 49410 — Transportes
+            rodoviários de mercadorias.
+          </p>
+          <div class="routes" aria-label="Rotas semanais">
+            <span class="routes-label">Rotas semanais</span>
+            <span class="chip">Bordéus</span>
+            <span class="chip">Toulouse</span>
+            <span class="chip">Paris</span>
+            <span class="chip">Orléans</span>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </div>
+            <h3>Transporte de mercadorias</h3>
+            <p>Transporte rodoviário de mercadorias em Portugal e para França, com rotas semanais a Bordéus, Toulouse, Paris e Orléans.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
+            <h3>Transporte de carros</h3>
+            <p>Transporte de carros entre França e Portugal, com rampas próprias para a carga e descarga.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <h3>Sede em Fafe</h3>
+            <p>Moreira do Rei, concelho de Fafe, distrito de Braga. Consulte a localização exata abaixo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Galeria</p>
+          <h2>Os nossos camiões e transportes</h2>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot">
+            <img src="images/camioes.webp" alt="Três camiões Sanfins Cargo" loading="lazy" decoding="async" width="900" height="900" />
+          </figure>
+          <figure class="shot">
+            <img src="images/camiao.webp" alt="Camião Mercedes-Benz Actros da Sanfins Cargo" loading="lazy" decoding="async" width="900" height="900" />
+          </figure>
+          <figure class="shot">
+            <img src="images/transporte-carros.webp" alt="Carros carregados num camião da Sanfins Cargo" loading="lazy" decoding="async" width="900" height="900" />
+          </figure>
+          <figure class="shot">
+            <img src="images/carro-franca-portugal.webp" alt="Carro carregado para transporte de França para Portugal" loading="lazy" decoding="async" width="900" height="900" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÍDEOS -->
+    <section class="videos" id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Vídeos</p>
+          <h2>Vídeos da Sanfins Cargo</h2>
+          <p class="lead">Publicados na página do Facebook da empresa. Escolha um vídeo para ver.</p>
+        </div>
+
+        <div class="reels">
+          <figure class="reel">
+            <button class="reel-play" type="button" data-video="images/video-1.mp4" data-title="Transporte de carros de França para Portugal" aria-label="Ver vídeo: transporte de carros de França para Portugal">
+              <img src="images/video-1.webp" alt="Camião da Sanfins Cargo com rampa para carregar carros, de França para Portugal" width="360" height="640" loading="lazy" decoding="async" />
+              <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+          </figure>
+          <figure class="reel">
+            <button class="reel-play" type="button" data-video="images/video-2.mp4" data-title="A Sanfins Cargo ao lado dos clientes" aria-label="Ver vídeo: a Sanfins Cargo ao lado dos clientes">
+              <img src="images/video-2.webp" alt="Camião da Sanfins Cargo com rampas junto a um edifício" width="360" height="640" loading="lazy" decoding="async" />
+              <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+          </figure>
+          <figure class="reel">
+            <button class="reel-play" type="button" data-video="images/video-3.mp4" data-title="Sanfins Cargo em Paris" aria-label="Ver vídeo: Sanfins Cargo em Paris">
+              <img src="images/video-3.webp" alt="Torre Eiffel ao anoitecer, em Paris" width="360" height="640" loading="lazy" decoding="async" />
+              <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+          </figure>
+        </div>
+
+        <p class="reels-more">
+          <a href="https://www.facebook.com/people/Sanfins-Cargo/100094176086374/" target="_blank" rel="noopener">Ver a página no Facebook</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section id="orcamento">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Orçamento</p>
+          <h2>Peça-nos uma cotação</h2>
+          <p class="lead">Preencha o formulário e envie o pedido por email ou por WhatsApp. Respondemos com o orçamento para o transporte terrestre.</p>
+        </div>
+
+        <form class="quote" id="quote-form">
+          <div class="quote-grid">
+            <label class="field f-tipo">
+              <span>Tipologia</span>
+              <select name="tipologia">
+                <option value="Transporte terrestre" selected>Transporte terrestre</option>
+              </select>
+            </label>
+            <label class="field f-dimensoes">
+              <span>Dimensões (C×L×A) (cm)</span>
+              <input type="text" name="dimensoes" placeholder="Ex.: 120 × 80 × 100" />
+            </label>
+            <label class="field f-nome">
+              <span>Nome</span>
+              <input type="text" name="nome" autocomplete="name" placeholder="O seu nome" required />
+            </label>
+            <label class="field f-email">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="O seu email" />
+            </label>
+            <label class="field f-mensagem">
+              <span>Mensagem</span>
+              <textarea name="mensagem" rows="4" placeholder="Ex.: transportar um carro de Fafe para Paris"></textarea>
+            </label>
+            <label class="field f-peso">
+              <span>Peso total (kg)</span>
+              <input type="text" name="peso" inputmode="decimal" placeholder="Ex.: 1200" />
+            </label>
+          </div>
+
+          <div class="quote-actions">
+            <button class="btn-send" type="submit" name="canal" value="email">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Enviar por email
+            </button>
+            <button class="btn-send wa-send" type="submit" name="canal" value="whatsapp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              Enviar por WhatsApp
+            </button>
+          </div>
+          <p class="quote-note">Ao enviar, o pedido abre no seu programa de email ou no WhatsApp, já preenchido. Os dados não ficam guardados neste site.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACTOS -->
+    <section class="contact" id="contactos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Contactos</p>
+          <h2>Fale com a Sanfins Cargo</h2>
+          <p class="lead">Dados de contacto e localização da sede.</p>
+        </div>
+
+        <div class="notice" role="note">
+          <span class="notice-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </span>
+          <div>
+            <h3>Sede em obras</h3>
+            <p>
+              A morada atual da Sanfins Cargo está em obras para preparar novas instalações
+              para receber clientes.
+            </p>
+            <p>
+              Durante este período, os camiões estão temporariamente na empresa INTERFAF - TRANSPORTES, LDA.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel">
+            <h3>Dados de contacto</h3>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <div class="label">Morada</div>
+                <div class="value">
+                  Rua Principal, nº 344<br />
+                  4820-537 Moreira do Rei, Fafe, Braga, Portugal
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+              </span>
+              <div>
+                <div class="label">Telefone</div>
+                <div class="phones">
+                  <a class="value" href="tel:+351931166548">+351 931 166 548</a>
+                  <a class="value" href="tel:+351931539248">+351 931 539 248</a>
+                </div>
+                <div class="hint">2.º contacto — ligue se o primeiro não atender</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <div>
+                <div class="label">Email</div>
+                <div class="value"><a class="value" href="mailto:sanfinscargo@gmail.com">sanfinscargo@gmail.com</a></div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <div class="label">Instagram</div>
+                <div class="value"><a class="value" href="https://www.instagram.com/sanfinscargo/" target="_blank" rel="noopener">@sanfinscargo</a></div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+              </span>
+              <div>
+                <div class="label">NIF / NIPC</div>
+                <div class="value">514 594 110</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <div>
+                <div class="label">Alvará IMT</div>
+                <div class="value">Nº 668836 · Nacional / Internacional</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div>
+                <div class="label">CAE</div>
+                <div class="value">49410 — Transportes rodoviários de mercadorias</div>
+              </div>
+            </div>
+
+            <div class="big-links">
+              <a class="big-link wa" href="https://wa.me/351931166548" target="_blank" rel="noopener" aria-label="Falar com a Sanfins Cargo no WhatsApp: +351 931 166 548">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                WhatsApp +351 931 166 548
+              </a>
+              <a class="big-link wa" href="https://wa.me/351931539248" target="_blank" rel="noopener" aria-label="Falar com a Sanfins Cargo no WhatsApp: +351 931 539 248 (2.º contacto)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                WhatsApp +351 931 539 248
+              </a>
+              <a class="big-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Principal%20344%2C%204820-537%20Moreira%20do%20Rei%2C%20Fafe" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                Abrir direções no Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Mapa da localização da Sanfins Cargo em Fafe"
+              src="https://maps.google.com/maps?q=Rua%20Principal%20344%2C%204820-537%20Moreira%20do%20Rei%2C%20Fafe&amp;z=16&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="notice-bar" role="note">
+    <div class="wrap">
+      <span class="notice-badge" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      </span>
+      <div class="notice-text">
+        <strong class="notice-title">Obras na sede</strong>
+        <span>A morada atual está em obras para preparar novas instalações para receber clientes. Os camiões estão temporariamente na empresa <strong>INTERFAF - TRANSPORTES, LDA</strong>.</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <span><strong>Sanfins Cargo</strong> — Sociedade Unipessoal, Lda</span>
+      <span>NIF 514 594 110 · Fafe, Portugal</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reels = document.getElementById('videos');
+      if (!reels) return;
+
+      function showError(video, src) {
+        const msg = document.createElement('p');
+        msg.className = 'reel-error';
+        msg.append('Não foi possível carregar o vídeo. ');
+        const link = document.createElement('a');
+        link.href = src;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Abrir vídeo';
+        msg.append(link);
+        video.replaceWith(msg);
+      }
+
+      reels.addEventListener('click', (event) => {
+        const btn = event.target.closest('.reel-play');
+        if (!btn) return;
+        const wrap = btn.closest('.reel');
+        const poster = btn.querySelector('img');
+        const src = btn.dataset.video;
+        const video = document.createElement('video');
+        video.controls = true;
+        video.autoplay = true;
+        video.setAttribute('playsinline', '');
+        video.poster = poster.currentSrc || poster.src;
+        video.setAttribute('aria-label', btn.dataset.title);
+        video.addEventListener('error', () => showError(video, src), { once: true });
+        video.src = src;
+        reels.querySelectorAll('video').forEach((v) => v.pause());
+        wrap.replaceChild(video, btn);
+        video.play().catch(() => {});
+        video.focus();
+      });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const form = document.getElementById('quote-form');
+      if (!form) return;
+
+      const EMAIL = 'sanfinscargo@gmail.com';
+      const WHATSAPP = '351931166548';
+      let clickedButton = 'email';
+
+      // Fallback para navegadores antigos que não preenchem event.submitter.
+      form.addEventListener('click', (event) => {
+        const button = event.target.closest('button[name="canal"]');
+        if (button) clickedButton = button.value;
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const lines = [
+          ['Tipologia', data.get('tipologia')],
+          ['Dimensões (C×L×A, cm)', data.get('dimensoes')],
+          ['Peso total (kg)', data.get('peso')],
+          ['Nome', data.get('nome')],
+          ['Email', data.get('email')],
+          ['Mensagem', data.get('mensagem')],
+        ]
+          .map(([label, value]) => [label, String(value || '').trim()])
+          .filter(([, value]) => value)
+          .map(([label, value]) => label + ': ' + value);
+        const subject = 'Pedido de orçamento — Transporte terrestre';
+        const text = encodeURIComponent(['Pedido de orçamento — Sanfins Cargo', '', ...lines].join('\n'));
+        const channel = event.submitter ? event.submitter.value : clickedButton;
+
+        if (channel === 'whatsapp') {
+          window.open('https://wa.me/' + WHATSAPP + '?text=' + text, '_blank', 'noopener');
+        } else {
+          window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + text;
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
