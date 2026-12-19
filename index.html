@@ -466,7 +466,10 @@
     /* ---------- Gallery ---------- */
     .gallery-wrap {
       position: relative;
-      max-width: min(720px, 88vh);
+      /* A foto é quadrada: o limite desconta o cabeçalho, o título e os pontos,
+         para a galeria caber no ecrã sem obrigar a rolar. */
+      max-width: min(720px, max(240px, calc(100vh - 340px)));
+      max-width: min(720px, max(240px, calc(100dvh - 340px)));
       margin: 0 auto;
     }
 
