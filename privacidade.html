@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Sanfins Cargo</title>
+  <meta name="description" content="Política de Privacidade da Sanfins Cargo — Sociedade Unipessoal, Lda: dados tratados, finalidades, prazo de conservação e direitos dos titulares." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sanfinscargo.com/privacidade.html" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <style>
+    :root {
+      --blue: #0a2a7a;
+      --blue-deep: #061c56;
+      --blue-soft: #1b3f9a;
+      --red: #b8251a;
+      --red-dark: #9a1c12;
+      --red-bright: #ff6f61;
+      --light: #f3f6fc;
+      --white: #ffffff;
+      --text: #16233f;
+      --muted: #56637d;
+      --border: #dde4f2;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(14, 27, 44, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(5px, 1.8vh, 14px) 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .mark.logo {
+      width: 96px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      position: relative;
+      display: block;
+      flex: none;
+    }
+
+    .mark.logo img {
+      position: absolute;
+      left: 0;
+      top: -27px;
+      width: 96px;
+      height: 96px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--white);
+      border-color: var(--red-bright);
+    }
+
+    /* ---------- Conteúdo legal ---------- */
+    .legal-main { padding: clamp(24px, 4.5vh, 48px) 0 clamp(40px, 7vh, 72px); }
+    .legal-main .wrap { max-width: 860px; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--blue);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover { text-decoration: underline; }
+
+    .eyebrow {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      color: var(--blue-deep);
+      font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 13px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .legal-body h2 {
+      color: var(--blue-deep);
+      font-size: 1.1rem;
+      line-height: 1.3;
+      margin: 26px 0 8px;
+    }
+
+    .legal-body p,
+    .legal-body li { color: #2b3a55; font-size: 15px; }
+    .legal-body p { margin-bottom: 10px; }
+    .legal-body ul { padding-left: 20px; margin-bottom: 12px; }
+    .legal-body li { margin-bottom: 5px; }
+    .legal-body strong { color: var(--text); }
+    .legal-body a { color: var(--blue); font-weight: 600; }
+    .legal-body a:hover { color: var(--red); }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legal-links a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--light);
+      color: var(--blue-deep);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .legal-links a:hover { background: var(--blue); color: var(--white); }
+    .legal-links a[aria-current="page"] { background: var(--blue); color: var(--white); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #0b1526;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      line-height: 1.55;
+      border-top: 2px solid var(--red-bright);
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.15fr 1.3fr;
+      gap: 26px 32px;
+      padding: 32px 0 24px;
+    }
+
+    .foot-logo {
+      color: var(--white);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .foot-logo span { color: var(--red-bright); }
+
+    .foot-brand .foot-company {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .foot-brand p { margin-bottom: 3px; }
+
+    .foot-col h3 {
+      color: var(--red-bright);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 11px;
+    }
+
+    .foot-col a,
+    .foot-col span {
+      display: block;
+      color: rgba(255, 255, 255, 0.76);
+      text-decoration: none;
+      padding: 3px 0;
+    }
+
+    .foot-col a:hover { color: var(--white); text-decoration: underline; }
+    .foot-col a[aria-current="page"] { color: var(--white); font-weight: 600; }
+
+    .foot-col a.with-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .foot-col a.with-icon svg {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      color: var(--red-bright);
+    }
+
+    .foot-legal {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .foot-legal a {
+      color: #ff9c91;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .foot-legal a:hover { color: var(--white); text-decoration: underline; }
+
+    .foot-bottom {
+      padding: 14px 0 24px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    @media (max-width: 860px) {
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 22px 20px; padding: 26px 0 20px; }
+      .foot-brand, .foot-rapidos { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .bar { flex-wrap: wrap; padding: clamp(5px, 1.5vh, 10px) 0 clamp(4px, 1.2vh, 8px); row-gap: 6px; }
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        padding-top: clamp(4px, 1.2vh, 8px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      nav a { font-size: 12px; padding: 5px 0; white-space: nowrap; }
+      .legal-main { padding: 20px 0 44px; }
+      .legal-body p, .legal-body li { font-size: 14.5px; }
+      .foot-grid { gap: 20px 16px; padding: 22px 0 18px; font-size: 12.5px; }
+      .foot-logo { font-size: 20px; }
+      .foot-legal { font-size: 11.5px; padding: 10px 0; }
+      .foot-bottom { font-size: 10px; padding: 12px 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Sanfins Cargo — início">
+        <span class="mark logo"><img src="images/logo.webp" alt="Logótipo Sanfins Cargo" width="192" height="192" /></span>
+        <span>
+          <strong>SANFINS CARGO</strong>
+          <small>Sociedade Unipessoal, Lda · Fafe</small>
+        </span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#servicos">Transportes</a>
+        <a href="index.html#galeria">Galeria</a>
+        <a href="index.html#videos">Vídeos</a>
+        <a href="index.html#orcamento">Orçamento</a>
+        <a href="index.html#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="wrap">
+      <a class="back" href="index.html">← Voltar ao site</a>
+      <p class="eyebrow">Legal</p>
+      <h1>Política de Privacidade</h1>
+      <p class="updated">Última atualização: 19 de dezembro de 2026</p>
+
+      <div class="legal-body">
+        <h2>1. Responsável pelo tratamento</h2>
+        <p>O responsável pelo tratamento dos dados pessoais recolhidos através deste site é:</p>
+        <ul>
+          <li><strong>Sanfins Cargo — Sociedade Unipessoal, Lda</strong></li>
+          <li>NIF: 514 594 110 · Alvará IMT nº 668836</li>
+          <li>Rua Principal, nº 344, 4820-537 Moreira do Rei, Fafe, Braga, Portugal</li>
+          <li>Email: <a href="mailto:sanfinscargo@gmail.com">sanfinscargo@gmail.com</a></li>
+          <li>Telefone: <a href="tel:+351931166548">+351 931 166 548</a></li>
+        </ul>
+
+        <h2>2. Dados que tratamos</h2>
+        <p>Tratamos apenas os dados que nos entrega quando pede um orçamento ou entra em contacto:</p>
+        <ul>
+          <li>Nome, email e, se o indicar, telefone;</li>
+          <li>Tipo de pedido (transporte de mercadoria ou de veículo), dimensões, peso bruto, modelo do veículo e mensagem.</li>
+        </ul>
+        <p>O formulário deste site <strong>não envia nem guarda dados em nenhum servidor</strong>. Ao escolher «Enviar por email» ou «Enviar por WhatsApp», o pedido abre no seu programa de email ou no WhatsApp, já preenchido. Os dados só chegam à Sanfins Cargo se confirmar o envio nessa aplicação. Se preferir, pode também contactar-nos diretamente pelos telefones ou pelo email acima.</p>
+        <p>Não usamos cookies próprios, ferramentas de estatística ou publicidade. Ver a <a href="cookies.html">Política de Cookies</a>.</p>
+
+        <h2>3. Finalidades e fundamentos</h2>
+        <ul>
+          <li><strong>Responder a pedidos de orçamento e de contacto</strong> e preparar propostas: tratamento necessário para diligências pré-contratuais a pedido do titular dos dados (artigo 6.º, n.º 1, alínea b) do RGPD) ou com base no consentimento (alínea a)).</li>
+          <li><strong>Cumprir obrigações legais</strong>, como obrigações fiscais e de transporte (alínea c)).</li>
+          <li><strong>Não usamos os seus dados para marketing</strong> sem o seu consentimento prévio.</li>
+        </ul>
+
+        <h2>4. Prazo de conservação</h2>
+        <p>Os pedidos recebidos por email ou WhatsApp ficam nas caixas de correio e nos dispositivos da empresa durante o tempo necessário para responder e para cumprir obrigações legais. Os documentos de faturação são conservados pelo prazo legal aplicável (em regra, 10 anos). Depois desse prazo, os dados são apagados.</p>
+
+        <h2>5. Destinatários e serviços de terceiros</h2>
+        <p>Não vendemos nem cedemos os seus dados pessoais. Os dados podem ser comunicados a prestadores de serviços que apoiam a empresa (por exemplo, contabilidade e alojamento de email) e a autoridades públicas quando a lei o exija.</p>
+        <p>O site usa serviços de terceiros que podem tratar dados técnicos, como o endereço IP:</p>
+        <ul>
+          <li><strong>GitHub Pages</strong> (GitHub, Inc.) — alojamento do site;</li>
+          <li><strong>Google Maps</strong> (Google LLC) — mapa incorporado na secção Contactos;</li>
+          <li><strong>WhatsApp</strong> e <strong>Meta Platforms</strong> (Instagram e Facebook) — apenas quando abre as respetivas ligações.</li>
+        </ul>
+        <p>Cada um destes prestadores trata os dados segundo as suas próprias políticas de privacidade.</p>
+
+        <h2>6. Os seus direitos</h2>
+        <p>Tem direito a aceder aos seus dados, corrigi-los, apagá-los, limitar o tratamento, opor-se ao tratamento, pedir a portabilidade e retirar o consentimento a qualquer momento, sem afetar a licitude do tratamento já realizado.</p>
+        <p>Para exercer estes direitos, contacte-nos por email para <a href="mailto:sanfinscargo@gmail.com">sanfinscargo@gmail.com</a>. Responderemos no prazo de um mês, prorrogável nos casos previstos na lei.</p>
+        <p>Tem também o direito de apresentar reclamação à <strong>CNPD — Comissão Nacional de Proteção de Dados</strong>, em <a href="https://www.cnpd.pt" target="_blank" rel="noopener">www.cnpd.pt</a>.</p>
+
+        <h2>7. Segurança</h2>
+        <p>Adotamos medidas técnicas e organizativas adequadas para proteger os dados contra acesso não autorizado, perda ou alteração. O acesso aos pedidos está limitado às pessoas da empresa que precisam de os tratar.</p>
+
+        <h2>8. Alterações</h2>
+        <p>Podemos atualizar esta política. A versão em vigor é sempre a publicada nesta página, com a data de atualização indicada no topo.</p>
+
+        <h2>9. Contacto</h2>
+        <p>Para qualquer questão sobre esta política ou sobre os seus dados, contacte a Sanfins Cargo pelo email <a href="mailto:sanfinscargo@gmail.com">sanfinscargo@gmail.com</a> ou pelo telefone <a href="tel:+351931166548">+351 931 166 548</a>.</p>
+      </div>
+
+      <div class="legal-links" aria-label="Páginas legais">
+        <a href="privacidade.html" aria-current="page">Política de Privacidade</a>
+        <a href="cookies.html">Política de Cookies</a>
+        <a href="termos.html">Termos de Utilização</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <div class="foot-logo">SANFINS <span>CARGO</span></div>
+          <p class="foot-company">Sanfins Cargo — Sociedade Unipessoal, Lda</p>
+          <p>NIF: 514 594 110 · CAE 49410</p>
+          <p>Alvará IMT nº 668836</p>
+          <p>Rua Principal, nº 344<br />4820-537 Moreira do Rei, Fafe</p>
+        </div>
+
+        <div class="foot-col">
+          <h3>Navegação</h3>
+          <a href="index.html#inicio">Página inicial</a>
+          <a href="index.html#servicos">Transportes</a>
+          <a href="index.html#galeria">Galeria</a>
+          <a href="index.html#videos">Vídeos</a>
+          <a href="index.html#orcamento">Orçamento</a>
+          <a href="index.html#contactos">Contactos</a>
+        </div>
+
+        <div class="foot-col">
+          <h3>Legal</h3>
+          <a href="privacidade.html" aria-current="page">Política de Privacidade</a>
+          <a href="cookies.html">Política de Cookies</a>
+          <a href="termos.html">Termos de Utilização</a>
+          <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener">Livro de Reclamações</a>
+        </div>
+
+        <div class="foot-col foot-rapidos">
+          <h3>Contactos rápidos</h3>
+          <a class="with-icon" href="tel:+351931166548">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+            +351 931 166 548
+          </a>
+          <a class="with-icon" href="tel:+351913539248">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+            +351 913 539 248
+          </a>
+          <a class="with-icon" href="mailto:sanfinscargo@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            sanfinscargo@gmail.com
+          </a>
+          <a class="with-icon" href="https://www.instagram.com/sanfinscargo/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+            Instagram @sanfinscargo
+          </a>
+          <a class="with-icon" href="https://www.facebook.com/people/Sanfins-Cargo/100094176086374/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+
+      <p class="foot-legal">
+        Em caso de litígio, o consumidor pode recorrer ao Centro de Arbitragem de Conflitos de Consumo do Vale do Ave (TRIAVE), com site em
+        <a href="https://www.triave.pt" target="_blank" rel="noopener">www.triave.pt</a>.
+      </p>
+
+      <p class="foot-bottom">© 2026 Sanfins Cargo — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
