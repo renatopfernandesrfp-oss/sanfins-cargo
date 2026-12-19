@@ -527,6 +527,12 @@
     .slide-prev { left: 14px; }
     .slide-next { right: 14px; }
 
+    /* Na galeria, as setas ficam fora da foto, como nos vídeos. */
+    @media (min-width: 900px) {
+      .gallery-wrap .slide-prev { left: -60px; }
+      .gallery-wrap .slide-next { right: -60px; }
+    }
+
     .slide-dots {
       display: flex;
       justify-content: center;
