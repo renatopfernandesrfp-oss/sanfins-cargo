@@ -1,0 +1,30 @@
+name: Apply rodape em colunas
+on:
+  push:
+    paths:
+      - '.veicbase-trigger'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          gunzip -c .patch.b64 > .veicbase.patch
+          git apply --check .veicbase.patch
+          git apply .veicbase.patch
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Rodape: colunas como na foto [skip ci]"
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if git push; then ok=1; break; fi
+            echo "push falhou; nova tentativa em 10s"
+            sleep 10
+          done
+          [ "$ok" = "1" ]
